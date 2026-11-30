@@ -861,5 +861,28 @@ function toggleFaq(btn) {
 })();
 </script>
 
+
+<script id="faq-navigation-fix">
+window.addEventListener('click', function(e) {
+    const link = e.target.closest('footer a[href="#faq"]');
+    if (!link) return;
+
+    const faq = document.getElementById('faq');
+    if (!faq) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const header = document.querySelector('header');
+    faq.style.scrollMarginTop =
+        ((header ? header.offsetHeight : 0) + 20) + 'px';
+
+    faq.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}, true);
+</script>
+
 </body>
 </html>
