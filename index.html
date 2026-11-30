@@ -680,7 +680,7 @@ tailwind.config = {
           <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><span class="dynamic-address">Setor Universitário, Goiânia/GO</span></li>
         </ul>
         <div class="flex items-center gap-3 mt-4">
-          <a data-social="instagram" href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-slate-300 flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          
           <a data-social="linkedin" href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-slate-300 flex items-center justify-center transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
           <a data-social="facebook" href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-navy-900 hover:bg-gold-500 hover:text-navy-950 text-slate-300 flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
         </div>
@@ -696,15 +696,45 @@ tailwind.config = {
     </div>
   </div>
 
-<div style="display:flex;justify-content:center;padding:25px 15px 90px;">
+
+<div style="position:relative;display:flex;
+justify-content:center;align-items:center;
+padding:20px 16px 40px;min-height:85px;">
+
   <a href="admin.html"
-     style="display:inline-flex;align-items:center;gap:10px;
-     border:1px solid #C59B27;border-radius:12px;
-     padding:14px 24px;color:#E2B949;
-     background:#0E2244;font-size:15px;font-weight:600;">
-     🔒 Painel Administrativo
+     aria-label="Painel Administrativo"
+     style="position:absolute;left:16px;
+     color:white;background:none;border:0;
+     width:32px;height:32px;display:grid;
+     place-items:center;">
+    <svg width="17" height="17"
+         viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.6">
+      <rect x="4" y="11" width="16" height="10" rx="2"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
   </a>
+
+  <a data-social="instagram"
+     href="https://www.instagram.com/marinacoutoo/"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Instagram Marina Couto"
+     style="display:flex;flex-direction:column;
+     align-items:center;gap:7px;color:#D4AF37;
+     font-size:14px;text-decoration:none;">
+    <svg width="27" height="27"
+         viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.7">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1"
+              fill="currentColor" stroke="none"/>
+    </svg>
+    <span>@marinacoutoo</span>
+  </a>
+
 </div>
+
 </footer>
 
 <!-- ==================== WHATSAPP FLUTUANTE ==================== -->
