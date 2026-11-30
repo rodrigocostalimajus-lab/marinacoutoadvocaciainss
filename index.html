@@ -557,7 +557,7 @@ tailwind.config = {
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">Um espaço pensado para receber você com conforto e privacidade.</h2>
         <p class="text-slate-600 text-base leading-relaxed">Escritório no Setor Universitário, em Goiânia/GO, com fácil acesso. Para quem prefere praticidade, oferecemos atendimento 100% digital por videochamada e WhatsApp.</p>
         <ul class="space-y-3 text-sm text-slate-700">
-          <li class="flex items-start gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i><span class="dynamic-address">Setor Universitário, Goiânia/GO</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+265B%2C+n.+63%2C+Qd.+114%2C+Lt.+05%2C+Setor+Universit%C3%A1rio%2C+Goi%C3%A2nia%2FGO+CEP%3A+74.610-310" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors"><span class="dynamic-address">Rua 265B, n. 63, Qd. 114, Lt. 05, Setor Universitário, Goiânia/GO CEP: 74.610-310</span></a></li>
           <li class="flex items-start gap-3"><i data-lucide="clock" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i><span>Segunda a sexta, das 08h às 18h</span></li>
           <li class="flex items-start gap-3"><i data-lucide="video" class="w-5 h-5 text-gold-600 shrink-0 mt-0.5"></i><span>Atendimento por videochamada em todo o Brasil</span></li>
         </ul>
@@ -698,8 +698,8 @@ tailwind.config = {
   </a>
 </li>
 
-          <li class="flex items-start gap-2"><i data-lucide="mail" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><span class="dynamic-email">contato@marinacouto.adv.br</span></li>
-          <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><span class="dynamic-address">Setor Universitário, Goiânia/GO</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="mail" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><a href="mailto:coutoebandeiraadv@gmail.com" class="hover:text-gold-400 transition-colors"><span class="dynamic-email">coutoebandeiraadv@gmail.com</span></a></li>
+          <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+265B%2C+n.+63%2C+Qd.+114%2C+Lt.+05%2C+Setor+Universit%C3%A1rio%2C+Goi%C3%A2nia%2FGO+CEP%3A+74.610-310" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors"><span class="dynamic-address">Rua 265B, n. 63, Qd. 114, Lt. 05, Setor Universitário, Goiânia/GO CEP: 74.610-310</span></a></li>
         </ul>
         <div class="flex items-center gap-3 mt-4">
           
@@ -802,5 +802,37 @@ function toggleFaq(btn) {
 
 
 </script>
+
+<script id="contact-links-sync">
+(function () {
+    function atualizarLinks() {
+        document.querySelectorAll(
+            '.dynamic-email, .dynamic-address'
+        ).forEach(function(el) {
+            const a = el.closest('a');
+            if (!a) return;
+            const valor = el.textContent.trim();
+
+            a.href = el.classList.contains('dynamic-email')
+                ? 'mailto:' + valor
+                : 'https://www.google.com/maps/search/?api=1&query='
+                  + encodeURIComponent(valor);
+        });
+    }
+
+    atualizarLinks();
+
+    document.querySelectorAll(
+        '.dynamic-email, .dynamic-address'
+    ).forEach(function(el) {
+        new MutationObserver(atualizarLinks).observe(el, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    });
+})();
+</script>
+
 </body>
 </html>
