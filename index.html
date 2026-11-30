@@ -580,7 +580,7 @@ tailwind.config = {
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
       <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Dúvidas Frequentes</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Perguntas Frequentes</h2>
+      <h2 id="perguntas-frequentes" class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2">Perguntas Frequentes</h2>
     </div>
     <div class="space-y-4">
       <div class="border border-slate-200 rounded-xl overflow-hidden">
@@ -659,7 +659,7 @@ tailwind.config = {
           <li><a href="#triagem-interativa" class="hover:text-gold-400 transition-colors">Analisar Meu Caso</a></li>
           <li><a href="#sobre" class="hover:text-gold-400 transition-colors">Sobre a Advogada</a></li>
           <li><a href="#escritorio" class="hover:text-gold-400 transition-colors">Nosso Escritório</a></li>
-          <li><a href="#faq" class="hover:text-gold-400 transition-colors">Dúvidas</a></li>
+          <li><a href="#perguntas-frequentes" class="hover:text-gold-400 transition-colors">Dúvidas</a></li>
         </ul>
       </div>
       <div>
@@ -862,26 +862,36 @@ function toggleFaq(btn) {
 </script>
 
 
-<script id="faq-navigation-fix">
-window.addEventListener('click', function(e) {
-    const link = e.target.closest('footer a[href="#faq"]');
-    if (!link) return;
 
-    const faq = document.getElementById('faq');
-    if (!faq) return;
 
-    e.preventDefault();
-    e.stopImmediatePropagation();
 
-    const header = document.querySelector('header');
-    faq.style.scrollMarginTop =
-        ((header ? header.offsetHeight : 0) + 20) + 'px';
+<style>
+#perguntas-frequentes {
+    scroll-margin-top: 120px;
+}
+</style>
 
-    faq.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
+<script id="faq-navigation-fix-v2">
+(function(){
+    const link = document.querySelector(
+        'footer a[href="#perguntas-frequentes"]'
+    );
+
+    const destino = document.getElementById(
+        'perguntas-frequentes'
+    );
+
+    if (!link || !destino) return;
+
+    link.addEventListener('click', function(e){
+        e.preventDefault();
+
+        destino.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
     });
-}, true);
+})();
 </script>
 
 </body>
