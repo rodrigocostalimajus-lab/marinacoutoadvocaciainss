@@ -675,7 +675,7 @@ tailwind.config = {
       <div>
         <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Contato</h3>
         <ul class="space-y-3 text-sm">
-          <li class="flex items-start gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><span class="dynamic-phone">(62) 99284-4334</span></li>
+          <li class="flex items-start gap-2"><i data-lucide="phone" class="w-4 h-4 text-gold-500 shrink-0 mt-0.5"></i><a id="footer-whatsapp-phone" href="https://wa.me/5562992844334" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400 transition-colors"><span class="dynamic-phone">(62) 99284-4334</span></a></li>
 
 <li class="flex items-start gap-2">
   <a data-social="instagram"
@@ -830,6 +830,32 @@ function toggleFaq(btn) {
             characterData: true,
             subtree: true
         });
+    });
+})();
+</script>
+
+
+<script id="footer-phone-sync">
+(function(){
+    const a = document.getElementById(
+        'footer-whatsapp-phone'
+    );
+    const el = a.querySelector('.dynamic-phone');
+
+    function atualizar(){
+        let numero = el.textContent.replace(/\D/g, '');
+        if(numero.length === 10 || numero.length === 11){
+            numero = '55' + numero;
+        }
+        a.href = 'https://wa.me/' + numero;
+    }
+
+    atualizar();
+
+    new MutationObserver(atualizar).observe(el, {
+        childList: true,
+        characterData: true,
+        subtree: true
     });
 })();
 </script>
